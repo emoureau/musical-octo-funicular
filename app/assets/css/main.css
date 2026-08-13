@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* Tailwind v4 loads plugins from CSS. Typography gives the editor its
+   manuscript look; `prose` is applied to the ProseMirror root itself. */
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Source Serif 4", Georgia, serif;
+}
+
+:root {
+  --ui-radius: 0.5rem;
+}
+
+/* ------------------------------------------------------------------ page */
+
+.tiptap-canvas {
+  /* A comfortable measure for long-form reading: ~72 characters. */
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.tiptap-page {
+  font-family: var(--font-serif);
+  min-height: 60vh;
+}
+
+.tiptap-page:focus,
+.tiptap-page:focus-visible {
+  outline: none;
+}
+
+/* Headings sit under a sticky toolbar; keep them clear of it when the outline
+   scrolls to them. */
+.tiptap-page :is(h1, h2, h3) {
+  scroll-margin-top: 5rem;
+}
+
+.tiptap-page h1 {
+  font-size: 1.875rem;
+  line-height: 1.25;
+  margin-bottom: 0.25em;
+}
+
+.tiptap-page h2 {
+  font-size: 1.375rem;
+  margin-top: 1.6em;
+}
+
+.tiptap-page h3 {
+  font-size: 1.125rem;
+  margin-top: 1.3em;
+}
+
+.tiptap-page p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.tiptap-page blockquote {
+  font-style: normal;
+  border-inline-start-color: var(--ui-primary);
+}
+
+/* Placeholder decoration: the extension adds `is-empty` (plus `is-editor-empty`
+   when the whole document is empty) and a `data-placeholder` attribute. */
+.tiptap-page .is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--ui-text-dimmed);
+}
+
+/* -------------------------------------------------------- citation badge */
+
+.citation-node {
+  display: inline;
+  white-space: nowrap;
+}
+
+.citation-badge {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: baseline;
+  margin-inline: 0.0625rem;
+  padding-inline: 0.3rem;
+  border-radius: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.75em;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  user-select: none;
+  color: var(--ui-primary);
+  background-color: color-mix(in oklch, var(--ui-primary) 12%, transparent);
+  transition: background-color 120ms ease, box-shadow 120ms ease;
+}
+
+.citation-badge:hover {
+  background-color: color-mix(in oklch, var(--ui-primary) 22%, transparent);
+}
+
+/* A removed source degrades visibly instead of corrupting the document. */
+.citation-badge--orphan {
+  color: var(--ui-error);
+  background-color: color-mix(in oklch, var(--ui-error) 12%, transparent);
+  text-decoration: underline dotted;
+}
+
+/* ProseMirror puts `.ProseMirror-selectednode` on the node view's own element
+   (the wrapper span), and the node view mirrors TipTap's `selected` prop onto
+   `data-selected` — either one lights up the badge. */
+.citation-node[data-selected] .citation-badge,
+.citation-node.ProseMirror-selectednode .citation-badge {
+  box-shadow: 0 0 0 2px var(--ui-primary);
+}
+
+.tiptap-page .ProseMirror-selectednode {
+  outline: none;
+}
+
+/* ------------------------------------------------------- suggestion state */
+
+/* The decoration the suggestion plugin wraps around the `[` trigger while the
+   dropdown is open. */
+.tiptap-page .suggestion {
+  border-radius: 0.25rem;
+  padding-inline: 0.1rem;
+  color: var(--ui-primary);
+  background-color: color-mix(in oklch, var(--ui-primary) 14%, transparent);
+}
+
+/* ------------------------------------------------------------ scrollbars */
+
+.overflow-y-auto {
+  scrollbar-width: thin;
+}
